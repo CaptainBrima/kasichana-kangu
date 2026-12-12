@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 45%, #6a11cb 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 650px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      transition: all 0.4s ease;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.45;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      min-height: 60px;
+    }
+
+    button {
+      padding: 14px 34px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4b7d, #ff758c);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 75, 125, 0.45);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: left 0.18s ease-out, top 0.18s ease-out;
+    }
+
+    /* Hidden Video Reveal Section */
+    #videoSection {
+      display: none;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .caption {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 22px;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    video {
+      width: 100%;
+      max-height: 65vh;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      background: #000;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Question Screen -->
+  <div class="card" id="questionSection">
+    <h1>
+      Hello babe,<br><br>
+      While you were asleep, I was busy correcting something I had failed before,<br><br>
+      Do you wanna see it 😎?
+    </h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- Video Reveal Screen -->
+  <div class="card" id="videoSection">
+    <div class="caption">
+      AAAWWW 😍😍 I LOVE ❤️❤️THIS GIRL,<br>
+      look at this smile, huwa inanipea goosebumps akiyanani 🙈
+    </div>
+    <video id="herVideo" controls playsinline>
+      <source src="beautifulgirl.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const questionSection = document.getElementById('questionSection');
+    const videoSection = document.getElementById('videoSection');
+    const herVideo = document.getElementById('herVideo');
+
+    let yesScale = 1;
+
+    // Make the "No" button run away and grow the "Yes" button
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+
+      // Gently enlarge the Yes button each time she tries to click No
+      yesScale += 0.08;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('click', moveNoButton);
+
+    // Show and play video when she clicks "Yes"
+    yesBtn.addEventListener('click', () => {
+      questionSection.style.display = 'none';
+      noBtn.style.display = 'none';
+      videoSection.style.display = 'block';
+      document.body.style.overflow = 'auto';
+      herVideo.play().catch(() => {
+        // Fallback if browser requires clicking play directly on the video
+      });
+    });
+  </script>
+
+</body>
+</html>
